@@ -1,0 +1,13 @@
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+openpyxl==3.1.5
+beautifulsoup4==4.15.0
+truststore==0.10.5
+# 음성 인식: Apple 칩 맥은 MLX(GPU), 그 밖의 PC는 faster-whisper(CPU)
+mlx==0.32.5; sys_platform == "darwin" and platform_machine == "arm64"
+mlx-metal==0.32.5; sys_platform == "darwin" and platform_machine == "arm64"
+mlx-whisper==0.4.3; sys_platform == "darwin" and platform_machine == "arm64"
+faster-whisper==1.2.1; sys_platform != "darwin" or platform_machine != "arm64"
+# NVIDIA GPU(Linux/WSL)용 CUDA 라이브러리. GPU가 없으면 설치돼도 쓰이지 않는다(CPU로 동작).
+nvidia-cublas-cu12; sys_platform == "linux" and platform_machine == "x86_64"
+nvidia-cudnn-cu12==9.*; sys_platform == "linux" and platform_machine == "x86_64"

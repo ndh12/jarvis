@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+__pycache__/
+dist/
+.DS_Store
+.playwright-mcp/
+server/data/
+server/.env
+server/google_client.json
+Reference image/

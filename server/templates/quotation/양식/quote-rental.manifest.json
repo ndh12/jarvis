@@ -1,0 +1,111 @@
+{
+  "template_id": "quote-rental-v1",
+  "status": "confirmed_2026-11-20",
+  "blank_template": "templates/quotation/quote-rental-v1.xlsx",
+  "blank_template_changes": {
+    "B30": "자재 소계 (was 토너 소계)",
+    "G41": "=ROUNDDOWN(G40/10,0) (원 미만 절사; was =G40*0.1)",
+    "A8": "유효기간 line, default '견적일로부터 3일'",
+    "rows_18_27": "formatting unified from row 18",
+    "pictures": "removed; logo and seal inserted per issuer at fill time",
+    "J1:W42": "cleared"
+  },
+  "analyzed_at": "2026-11-20",
+  "source": {
+    "path": "C:/견적서/sample-original-quote.xlsx",
+    "sha256": "7C35CB0588AEDA4509C3AC28132002992A94AE089C7A8EA7FCECC20BDA847730",
+    "size_bytes": 88405,
+    "working_copy": "templates/quotation/originals/naju_council_rental_2026-9-28.xlsx",
+    "note": "Desktop original is never opened for writing. The working copy is read-only (file attribute) and git-ignored."
+  },
+  "package_scan": {
+    "macros": false,
+    "external_links": false,
+    "ole_or_activex": false,
+    "header_graphic": "oddHeader '&L&G' references no image (legacyDrawingHF absent) — prints nothing"
+  },
+  "sheet": "계약금액 견적서",
+  "excluded_sheets": ["실제로받아야할 금액", "업계약서", "98프로 적용시키기위한 업계약서", "Sheet1"],
+  "print": {
+    "area": "A1:H42",
+    "title_rows": "15:15",
+    "paper": "A4",
+    "orientation": "portrait",
+    "scale_percent": 93,
+    "margins_inch": {"left": 0.3937, "right": 0.3937, "top": 0.8661, "bottom": 0, "header": 0.1575, "footer": 0.1575},
+    "horizontal_centered": true,
+    "pages_at_baseline": 1
+  },
+  "fields": {
+    "customer_name": {"cell": "A4", "kind": "text"},
+    "issue_date": {"cell": "A6", "kind": "text", "pattern": "견   적   일   :   {yyyy} 년   {m}월 {d}일"},
+    "project_name": {"cell": "A7", "kind": "text", "pattern": "견   적   명   :  {project_name}"},
+    "validity": {"cell": "A8", "kind": "text", "pattern": "유  효  기  간  :  견적일로부터 {days}일", "default_days": 3},
+    "reference": {"cell": "A9", "kind": "text", "pattern": "참         조   :  {reference}", "optional": true}
+  },
+  "issuer_block": {
+    "name": "E4",
+    "address": "E5",
+    "business_number": {"cell": "E6", "pattern": "사 업 자 번 호  {business_number}"},
+    "ceo": {"cell": "E7", "pattern": "대  표   이  사   {ceo_spaced}"},
+    "business_type": "E8",
+    "contact": "E9",
+    "bank_account": {"cell": "C28", "note": "Printed inside the item table area"},
+    "values_in_template_belong_to": "샘플정보기술"
+  },
+  "images": [
+    {"role": "logo", "media": "xl/media/image1.jpg", "anchor_from": "A1", "anchor_to": "B2", "size_emu": [1247775, 402061], "shows": "샘플정보기술 / CS Information Technology"},
+    {"role": "seal", "media": "xl/media/image2.png", "anchor_from": "G3", "anchor_to": "H8", "size_emu": [1215390, 946785], "shows": "샘플정보기술 대표이사 직인"}
+  ],
+  "shapes": [{"name": "Text Box 76", "text": "(인)", "anchor": "H5"}],
+  "items": {
+    "section_labels": {"A16": "가. 전산기기", "A17": "A. 자재"},
+    "rows": [18, 29],
+    "usable_rows": [18, 19, 20, 21, 22, 23, 24, 25, 26, 27],
+    "reserved_rows": {"28": "bank account (C28)", "29": "blank spacer"},
+    "columns": {
+      "no": "A",
+      "name": "B",
+      "spec": "C",
+      "unit": "D",
+      "quantity": "E",
+      "unit_price": "F",
+      "amount": {"col": "G", "formula": "=F{r}*E{r}"},
+      "note": "H"
+    },
+    "spec_continuation": "A second spec line uses the next row with A/B/D/E/F empty (row 19 in the sample)",
+    "overflow": "More than 10 item lines requires inserting rows inside 18:29 so SUM(G18:G29) expands — use Excel COM"
+  },
+  "labor": {
+    "section_label": {"A31": "나. 인건비"},
+    "rows": [32, 37],
+    "merged": ["A32:A36", "B32:B36"],
+    "columns": {"no": "A", "name": "B", "spec": "C", "unit": "D", "quantity": "E", "unit_price": "F", "amount": {"col": "G", "formula": "=F{r}*E{r}"}, "note": "H"}
+  },
+  "totals": {
+    "materials_subtotal": {"cell": "G30", "formula": "=SUM(G18:G29)", "label_cell": "B30", "label": "자재 소계"},
+    "labor_subtotal": {"cell": "G38", "formula": "=SUM(G32:G37)"},
+    "supply_total": {"cell": "G40", "formula": "=G30+G38"},
+    "vat": {"cell": "G41", "formula": "=ROUNDDOWN(G40/10,0)", "original_formula": "=G40*0.1", "rate_display_cell": "C41", "note": "C41 is display-only"},
+    "grand_total": {"cell": "G42", "formula": "=G41+G40"},
+    "header_total": {"cell": "G13", "formula": "=G42"},
+    "amount_in_words": {"cell": "C13", "formula": "=\"【 금 \"&NUMBERSTRING(G13,1)&\"원정 】\"", "requires": "Microsoft Excel (Korean NUMBERSTRING) — recalculates via COM"}
+  },
+  "merged_cells": ["A2:H2", "C13:F13", "G13:H13", "A32:A36", "B32:B36"],
+  "clear_for_blank_copy": {
+    "fields": ["A4", "A6", "A7", "A9"],
+    "item_inputs": "A18:F29 and H18:H29 (keep G formulas)",
+    "labor_inputs": "C32:F37 and H32:H37 (keep A32/B32 labels and G formulas)",
+    "helper_area_outside_print": "J7:W42 — internal 매입가/적용단가/계약금액 비교 계산; not printed but visible in the XLSX"
+  },
+  "decisions_2026-11-20": [
+    "Template logo/seal are 샘플정보기술's; 샘플테크 logo/seal supplied by the user (templates/issuers/cstech)",
+    "B30 renamed to 자재 소계",
+    "VAT truncated below 1 won",
+    "샘플정보기술 bank account: keep 농협 line from sheet 1",
+    "Validity: default 3 days, printed in A8"
+  ],
+  "open_questions": [
+    "샘플테크 address, business number, CEO, business type, contact and bank account"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "샘플정보기술": {"id": "csinfo", "lines": {"E4": "샘플정보기술", "E5": "OO시 OO로 1, 2층", "E6": "사 업 자 번 호  000-00-00000", "E7": "대  표   이  사   홍  길  동", "E8": "업태: 도소매  종목 : 컴퓨터, 네트워크", "E9": "TEL : 000-0000-0000  FAX : 000-0000-0000", "C28": "OO은행 000-0000-0000-00 홍길동"}, "logo": {"file": "csinfo/logo.png", "box_pt": [98.25, 31.66]}, "seal": {"file": "csinfo/seal.png", "box_pt": [95.7, 74.55]}, "source": "sample data for the public repo"},
+  "샘플테크": {"id": "cstech", "lines": {"E4": "샘플테크 주식회사", "E5": "OO시 OO로 1, 3층", "E6": "사 업 자 번 호  000-00-00000", "E7": "대  표   이  사   홍  길  동", "E8": "업태: 도소매  종목 : 전산장비임대", "E9": "TEL : 000-0000-0000  FAX : 000-0000-0000", "C28": "OO은행 000-0000-0000-00 샘플테크(주)"}, "logo": {"file": "cstech/logo.png", "box_pt": [92, 52]}, "seal": {"file": "cstech/seal.png", "box_pt": [76, 76]}, "source": "sample data for the public repo"}
+}
